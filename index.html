@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Функции для строк</title>
+</head>
+<body>
+    <h2>1. Последний символ строки</h2>
+    <button onclick="test1()">Последний символ "ДианаВ"</button>
+    <div id="res1"></div>
+
+    <h2>2. В нижний регистр</h2>
+    <button onclick="test2()">"КОСМОС" в нижнем регистре</button>
+    <div id="res2"></div>
+
+    <h2>3. Проверка вхождения</h2>
+    <button onclick="test3()">Есть ли "уир" в "Привет, уир"</button>
+    <div id="res3"></div>
+
+    <h2>4. Удвоение строки</h2>
+    <button onclick="test4()">Удвоить "Па"</button>
+    <div id="res4"></div>
+
+    <h2>5. Удаление пробелов</h2>
+    <button onclick="test5()">Убрать пробелы у "     Мир    "</button>
+    <div id="res5"></div>
+
+    <script>
+        // 1
+        function lastChar(str) {
+            return str[str.length - 1];
+        }
+        
+        function test1() {
+            document.getElementById("res1").innerHTML = 
+                'Последний символ "ДианаВ" = ' + lastChar("ДианаВ");
+        }
+        
+        // 2
+        function toLower(str) {
+            return str.toLowerCase();
+        }
+        
+        function test2() {
+            document.getElementById("res2").innerHTML = 
+                '"КОСМОС" в нижнем регистре = ' + toLower("КОСМОС");
+        }
+        
+        // 3
+        function contains(str, subStr) {
+            return str.includes(subStr);
+        }
+        
+        function test3() {
+            document.getElementById("res3").innerHTML = 
+                'Есть ли "уир" в "Привет, уир "? ' + 
+                contains("Привет, уир", "уир");
+        }
+        
+        // 4
+        function repeatTwice(str) {
+            return str.repeat(2);
+        }
+        
+        function test4() {
+            document.getElementById("res4").innerHTML = 
+                'Удвоить "Па" = ' + repeatTwice("Па");
+        }
+        
+        // 5
+        function trimSpaces(str) {
+            return str.trim();
+        }
+        
+        function test5() {
+            document.getElementById("res5").innerHTML = 
+                'Убрать пробелы у "       Мир   " = "' + 
+                trimSpaces("       Мир   ") + '"';
+        }
+    </script>
+</body>
+</html>
